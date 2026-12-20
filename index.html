@@ -621,28 +621,28 @@ const LIB = Object.fromEntries([...DAYS.flatMap(d => d.ex),
 ].map(e => [e.n, e]));
 const ALT = {
   superior: [
-    ['Jalón al pecho', 'Pullover en polea alta', 'Dominadas lastradas', 'Jalón con agarre estrecho', 'Pullover con mancuerna'],
-    ['Remo en polea baja', 'Remo con apoyo en banco inclinado', 'Remo a una mano', 'Remo en máquina', 'Remo con barra'],
-    ['Curl martillo', 'Curl en polea', 'Curl concentrado', 'Curl inclinado con mancuernas', 'Curl con barra'],
-    ['Press francés', 'Extensión de tríceps en polea', 'Patada de tríceps', 'Extensión de tríceps por encima de la cabeza', 'Fondos en banco'],
+    ['Jalón con agarre estrecho', 'Jalón al pecho', 'Pullover en polea alta', 'Dominadas lastradas', 'Pullover con mancuerna'],
+    ['Remo con barra', 'Remo en polea baja', 'Remo con apoyo en banco inclinado', 'Remo a una mano', 'Remo en máquina'],
+    ['Curl con barra', 'Curl martillo', 'Curl en polea', 'Curl concentrado', 'Curl inclinado con mancuernas'],
+    ['Extensión de tríceps por encima de la cabeza', 'Press francés', 'Extensión de tríceps en polea', 'Patada de tríceps', 'Fondos en banco'],
   ],
   abs: [
-    ['Encogimiento en V con mancuerna', 'Sit-up con disco', 'Crunch inverso con tobilleras', 'Crunch en polea alta', 'Rodillas al pecho colgada con tobilleras'],
-    ['Arcoíris con barra', 'Giro ruso con peso', 'Leñador de abajo arriba', 'Pallof press', 'Leñador en polea'],
-    ['Flexión lateral con mancuerna', 'Flexión lateral en polea', 'Plancha lateral con mancuerna', 'Paseo del granjero a una mano', 'Peso muerto a una mano'],
-    ['Halo con kettlebell', 'Dead bug con mancuerna', 'Rollout con barra', 'Plancha con remo', 'Bird dog con tobilleras', 'Plancha con disco'],
+    ['Crunch en polea alta', 'Encogimiento en V con mancuerna', 'Sit-up con disco', 'Crunch inverso con tobilleras', 'Rodillas al pecho colgada con tobilleras'],
+    ['Pallof press', 'Arcoíris con barra', 'Giro ruso con peso', 'Leñador de abajo arriba', 'Leñador en polea'],
+    ['Plancha lateral con mancuerna', 'Flexión lateral con mancuerna', 'Flexión lateral en polea', 'Paseo del granjero a una mano', 'Peso muerto a una mano'],
+    ['Rollout con barra', 'Halo con kettlebell', 'Dead bug con mancuerna', 'Plancha con remo', 'Bird dog con tobilleras', 'Plancha con disco'],
   ],
   piernas: [
-    ['Sentadilla goblet con pausa', 'Sentadilla en multipower', 'Prensa de piernas', 'Sentadilla con barra', 'Extensión de cuádriceps'],
-    ['Sentadilla búlgara', 'Subida al banco', 'Zancada caminando con mancuernas', 'Split squat con barra', 'Zancada atrás con mancuernas'],
-    ['Curl femoral tumbada', 'Good morning con barra', 'Peso muerto rumano', 'Curl femoral sentada', 'Peso muerto rumano con mancuernas'],
-    ['Gemelo sentada', 'Gemelo en multipower', 'Gemelo a una pierna', 'Gemelo en prensa', 'Elevación de talones'],
+    ['Sentadilla con barra', 'Sentadilla goblet con pausa', 'Sentadilla en multipower', 'Prensa de piernas', 'Extensión de cuádriceps'],
+    ['Zancada atrás con mancuernas', 'Sentadilla búlgara', 'Subida al banco', 'Zancada caminando con mancuernas', 'Split squat con barra'],
+    ['Peso muerto rumano', 'Curl femoral tumbada', 'Good morning con barra', 'Curl femoral sentada', 'Peso muerto rumano con mancuernas'],
+    ['Elevación de talones', 'Gemelo sentada', 'Gemelo en multipower', 'Gemelo a una pierna', 'Gemelo en prensa'],
   ],
   gluteo: [
-    ['Puente de glúteo con barra', 'Hip thrust con barra', 'Hip thrust a una pierna', 'Hip thrust en máquina', 'Puente a una pierna'],
-    ['Hiperextensión de glúteo', 'Peso muerto con kettlebell', 'Patada de glúteo en polea', 'Pull-through en polea', 'Peso muerto a una pierna'],
-    ['Peso muerto sumo', 'Zancada cosaca con mancuerna', 'Zancada lateral con mancuerna', 'Aducción en máquina', 'Sentadilla sumo con mancuerna'],
-    ['Abducción de cadera en máquina', 'Abducción en polea', 'Abducción tumbada con tobillera', 'Paso lateral con banda', 'Patada de glúteo'],
+    ['Hip thrust en máquina', 'Puente de glúteo con barra', 'Hip thrust con barra', 'Hip thrust a una pierna', 'Puente a una pierna'],
+    ['Pull-through en polea', 'Hiperextensión de glúteo', 'Peso muerto con kettlebell', 'Patada de glúteo en polea', 'Peso muerto a una pierna'],
+    ['Zancada lateral con mancuerna', 'Peso muerto sumo', 'Zancada cosaca con mancuerna', 'Aducción en máquina', 'Sentadilla sumo con mancuerna'],
+    ['Abducción tumbada con tobillera', 'Abducción de cadera en máquina', 'Abducción en polea', 'Paso lateral con banda', 'Patada de glúteo'],
   ],
 };
 // Los ejercicios de la semana son los primeros de cada hueco de ALT.
@@ -654,7 +654,7 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preven
 
 // Actualización automática: GitHub Pages guarda la página en caché unos minutos.
 // Si version.txt no coincide con esta versión, se recarga con una URL nueva.
-const VERSION = '26';
+const VERSION = '27';
 fetch('./version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : VERSION).then(v => {
   v = v.trim();
   if (v && v !== VERSION && !location.search.includes('v=' + v)) location.replace('./?v=' + v);
@@ -663,7 +663,7 @@ fetch('./version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : VERSIO
 let store = {};
 try { store = JSON.parse(localStorage.getItem('plan6x6') || '{}'); } catch (e) { store = {}; }
 // Al cambiar los ejercicios de la semana, las series marcadas de la anterior se borran.
-const PLAN_WEEK = '2026-12-14';
+const PLAN_WEEK = '2026-12-21';
 try {
   if (localStorage.getItem('plan6x6-semana') !== PLAN_WEEK) { store = {}; localStorage.setItem('plan6x6', '{}'); localStorage.setItem('plan6x6-semana', PLAN_WEEK); }
 } catch (e) {}
